@@ -1,296 +1,731 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projet 1 - Portfolio Sani ASLAM</title>
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <title>Projet Tenki - Application météo</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800" rel="stylesheet">
+
     <link rel="stylesheet" href="css/flaticon.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/vs2015.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
+
+    <!-- Prism.js : coloration du code -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/PrismJS/prism-themes@1.9.0/themes/prism-vsc-dark-plus.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-csharp.min.js"></script>
+
     <link rel="icon" href="../images/nier.ico" type="image/x-icon">
+
     <style>
-        /* ===== CSS Intégré pour Projet ===== */
+
+        .project-image {
+    width: 100%;
+    margin: 15px auto;
+    text-align: center;
+}
+
+.project-image img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+}
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
+            height: 100vh;
+            overflow: hidden;
             font-family: 'Poppins', sans-serif;
             background: #131212;
             color: #ffffff;
         }
 
         .project-container {
-            max-width: 1200px;
+            max-width: 1400px;
+            height: 100vh;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 20px 25px;
+            display: flex;
+            flex-direction: column;
         }
 
         h1.big {
-            font-size: 80px;
-            color: #ffffff;
+            font-size: 45px;
             text-align: center;
-            margin-bottom: 0;
+            margin: 0;
+            color: white;
         }
 
-        h2 {
-            font-size: 32px;
+        h2.subtitle {
+            font-size: 23px;
             text-align: center;
-            margin-bottom: 20px;
             color: #ffc107;
+            margin: 0 0 8px;
         }
 
         p.intro {
-            font-size: 16px;
-            line-height: 1.7;
+            font-size: 14px;
+            line-height: 1.6;
             text-align: center;
-            margin-bottom: 40px;
-            color: #ffffff;
+            max-width: 850px;
+            margin: 0 auto 12px;
+            color: #eeeeee;
         }
 
+        .tag-list {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .tag-list span {
+            display: inline-block;
+            background: rgba(255,193,7,0.15);
+            color: #ffc107;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        /* Les deux blocs principaux */
         .project-row {
             display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-        }
-
-        .project-text, .project-code {
+            gap: 25px;
             flex: 1;
-            min-width: 350px;
-            max-height: 600px; /* hauteur fixe pour scroll si nécessaire */
-            border-radius: 10px;
+            min-height: 0;
         }
 
+        .project-text,
+        .project-code {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            border-radius: 10px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* Bloc blanc */
         .project-text {
             background: #ffffff;
-            color: #000;
-            padding: 40px;
+            color: #222222;
+            padding: 30px;
             box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-            overflow-y: auto; /* scroll si le contenu dépasse */
         }
 
-        .project-text img {
-            max-width: 100%;
-            margin-bottom: 15px;
-            border-radius: 8px;
+        .project-text h3 {
+            color: #222222;
+            font-size: 19px;
+            margin-top: 25px;
+            margin-bottom: 10px;
         }
 
+        .project-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .project-text p,
+        .project-text li {
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .project-text ul {
+            padding-left: 20px;
+        }
+
+        .project-text li {
+            margin-bottom: 7px;
+        }
+
+        .project-text code {
+            background: #eeeeee;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* Bloc gris */
         .project-code {
             background: #1e1e1e;
-            color: #fff;
-            padding: 40px;
+            color: #ffffff;
+            padding: 30px;
             box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-            overflow-y: auto; /* scroll vertical */
-            overflow-x: auto; /* scroll horizontal */
         }
 
-        .project-code pre {
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            margin: 0;
-            font-family: monospace;
-            font-size: 14px;
+        .project-code h3 {
+            color: #ffc107;
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .cr-step {
+            margin-bottom: 22px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .cr-step:last-child {
+            border-bottom: none;
+        }
+
+        .cr-step h4 {
+            color: #ffc107;
+            font-size: 15px;
+            margin: 0 0 8px;
+        }
+
+        .cr-step p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #e6e6e6;
+            margin: 0 0 12px;
+        }
+
+        .cr-step img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 12px auto;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        pre {
+            margin: 12px 0;
+            padding: 15px;
+            background: #111111;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .project-links {
+            text-align: center;
+            padding-top: 12px;
         }
 
         .project-btn {
             display: inline-block;
-            text-align: center;
-            padding: 12px 30px;
+            padding: 9px 23px;
             background: #ffc107;
-            color: #fff;
+            color: #131212;
             font-weight: 600;
+            font-size: 13px;
             border-radius: 5px;
             text-decoration: none;
             transition: 0.3s;
+            margin: 0 5px;
         }
 
         .project-btn:hover {
             background: #e65c00;
+            color: #fff;
         }
 
-        /* Style pour les icônes Flaticon / Font Awesome */
-        .icon i {
-            font-size: 50px;
-            color: #F96D00;
-            display: inline-block;
-            transition: transform 0.3s ease;
+        /* Défilement individuel */
+        .project-text::-webkit-scrollbar,
+        .project-code::-webkit-scrollbar {
+            width: 7px;
         }
 
-        .icon i:hover {
-            transform: scale(1.2);
+        .project-text::-webkit-scrollbar-thumb {
+            background: #cccccc;
+            border-radius: 10px;
         }
 
-        @media(max-width:768px){
+        .project-code::-webkit-scrollbar-thumb {
+            background: #666666;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 768px) {
+            body {
+                overflow: hidden;
+            }
+
+            .project-container {
+                padding: 12px;
+            }
+
+            h1.big {
+                font-size: 27px;
+            }
+
+            h2.subtitle {
+                font-size: 18px;
+            }
+
+            p.intro {
+                font-size: 12px;
+            }
+
+            .tag-list {
+                margin-bottom: 10px;
+            }
+
             .project-row {
                 flex-direction: column;
+                gap: 12px;
+            }
+
+            .project-text,
+            .project-code {
+                padding: 18px;
+                min-height: 0;
+            }
+
+            .project-text h3,
+            .project-code h3 {
+                font-size: 17px;
+            }
+
+            .project-links {
+                padding-top: 8px;
             }
         }
     </style>
 </head>
+
 <body>
 
 <section class="project-container">
-    <h1 class="big style="color: white; onmouseover="this.style.color='#ffc107'" onmouseout="this.style.color='white'">Boucle en python</h1>
-    <h2>Projet 3</h2>
-    <p class="intro">Voici une compilation d’exercices réalisés lors du premier semestre du BTS SIO.</p>
 
+    <!-- EN-TÊTE -->
+    <h1 class="big">Tenki</h1>
+    <h2 class="subtitle">Application météo - Projet personnel</h2>
+
+    <p class="intro">
+        Développement d'une application météo de bureau en C# avec Avalonia UI.
+        Elle permet de rechercher une ville et de consulter ses conditions
+        météorologiques grâce aux API Open-Meteo.
+    </p>
+
+    <div class="tag-list">
+        <span>C#</span>
+        <span>.NET 10</span>
+        <span>Avalonia UI</span>
+        <span>AXAML</span>
+        <span>API REST</span>
+        <span>JSON</span>
+        <span>Open-Meteo</span>
+    </div>
+
+
+    <!-- LES DEUX BLOCS -->
     <div class="project-row">
+
+        <!-- BLOC BLANC : PRESENTATION -->
         <div class="project-text">
-            <h3>Description</h3>
-            <p>Liste de petits programmes d’entraînement pour les boucles en Python, réalisée dans le cadre du BTS SIO.
-Elle permet de s’exercer à différentes structures de répétition, comme les boucles for et while, afin de mieux comprendre leur fonctionnement et leur utilisation en programmation.</p>
-            <!-- <img src="images/project1.jpg" alt="Screenshot du projet 1"> -->
-            <p></p>
+<h3>Présentation du projet</h3>
+<p>
+                Tenki est une application météo développée en C# avec
+                le framework Avalonia UI et .NET 10. L'objectif était
+                de créer une interface de bureau permettant de consulter
+                facilement la météo d'une ville.
+            </p>
+<div class="project-image">
+    <img src="../images/tenki.png"
+         alt="Design final de l'application Tenki">
+</div>
+                
+
+            <p>
+                Pour récupérer les informations météorologiques,
+                l'application utilise les services gratuits d'Open-Meteo.
+                Les données sont récupérées à partir du nom de la ville,
+                puis affichées dans une interface personnalisable.
+            </p>
+
+
+            <h3>Fonctionnalités principales</h3>
+
+            <ul>
+                <li>
+                    <strong>Recherche de ville :</strong>
+                    recherche d'une ville pour obtenir sa météo.
+                </li>
+                <li>
+                    <strong>Suggestions automatiques :</strong>
+                    propositions de villes pendant la saisie.
+                </li>
+                <li>
+                    <strong>Navigation au clavier :</strong>
+                    utilisation de Tab et Entrée pour sélectionner une suggestion.
+                </li>
+                <li>
+                    <strong>Données météorologiques :</strong>
+                    affichage de la température, de l'humidité et de la vitesse du vent.
+                </li>
+                <li>
+                    <strong>Conditions météo :</strong>
+                    affichage d'emojis adaptés aux codes météorologiques.
+                </li>
+                <li>
+                    <strong>Personnalisation :</strong>
+                    quatre thèmes disponibles : Dark, Blue, Ocean et Purple.
+                </li>
+            </ul>
+
+
+            <h3>Organisation des fichiers</h3>
+
+            <ul>
+                <li>
+                    <strong>App.axaml :</strong>
+                    configuration générale des ressources de l'application.
+                </li>
+                <li>
+                    <strong>MainWindow.axaml :</strong>
+                    structure de l'interface graphique.
+                </li>
+                <li>
+                    <strong>MainWindow.axaml.cs :</strong>
+                    gestion des événements, de la recherche et de l'affichage.
+                </li>
+                <li>
+                    <strong>WeatherService.cs :</strong>
+                    communication avec les API Open-Meteo.
+                </li>
+                <li>
+                    <strong>Program.cs :</strong>
+                    point d'entrée de l'application.
+                </li>
+            </ul>
+
+
+            <h3>Ce que j'ai appris</h3>
+
+            <p>
+                Ce projet m'a permis d'approfondir la programmation orientée objet
+                en C#, la programmation asynchrone avec async et await,
+                les requêtes HTTP, la manipulation de données JSON et la création
+                d'interfaces graphiques avec Avalonia UI.
+            </p>
+
+
+            <h3>Difficultés rencontrées</h3>
+
+            <ul>
+                <li>
+                    Comprendre le fonctionnement des API et récupérer les
+                    coordonnées d'une ville avant de demander sa météo.
+                </li>
+                <li>
+                    Gérer les réponses JSON et les éventuelles erreurs de requêtes.
+                </li>
+                <li>
+                    Mettre en place les suggestions de villes et leur navigation
+                    au clavier.
+                </li>
+                <li>
+                    Modifier dynamiquement les couleurs de l'interface
+                    lors du changement de thème.
+                </li>
+            </ul>
+
+
+            <h3>Améliorations possibles</h3>
+
+            <p>
+                Il serait possible d'ajouter des prévisions sur plusieurs jours,
+                de conserver les villes favorites et d'améliorer encore
+                la présentation des données météorologiques.
+            </p>
+
         </div>
 
+
+        <!-- BLOC GRIS : COMPTE RENDU -->
         <div class="project-code">
-    <h3>Code Python</h3>
-    <pre><code class="language-python">
 
-"""Fonction f1 :
-Écrire une fonction nommée f1 qui possède comme seul argument une liste de nombres entiers et
-qui retourne la somme de tous les éléments de cette liste."""
-
-def f1(l1: list) -> int:
-    total = 0
-    for i in l1:
-        total += i
-    return total
-
-print(f1([4, 5, 6, 2, 8]))
+            <h3>Compte-rendu du développement</h3>
 
 
-"""Fonction f2 :
-Écrire une fonction nommée f2 qui prend en argument une liste de chaînes de caractères, et qui
-retourne une chaîne contenant tous les éléments de la liste concaténés, séparés par un slash ("/")."""
+            <!-- ETAPE 1 -->
+            <div class="cr-step">
 
-def f2(liste: list) -> str:
-    result = ""
-    for i in liste:
-        result += i + "/"
-    return result
+                <h4>01 — Création du projet</h4>
 
-print(f2(["chat", "chien", "oiseau"]))
+                <p>
+                    Première étape : création du projet C# avec .NET 10
+                    et Avalonia UI. Cette technologie permet de développer
+                    une application de bureau avec une interface définie
+                    en AXAML et une logique programmée en C#.
+                </p>
 
+                <p>
+                    Mise en place des principaux fichiers du projet :
+                    <code>App.axaml</code>, <code>MainWindow.axaml</code>,
+                    leurs fichiers C# associés et <code>WeatherService.cs</code>.
+                </p>
 
-"""Fonction f3 :
-Écrire une fonction nommée f3 qui prend en argument une liste de nombres entiers et un entier x.
-La fonction doit retourner une nouvelle liste où chaque élément de la liste d'origine est multiplié par x"""
-
-def f3(liste: list, x: int) -> list:
-    result = []
-    for i in liste:
-        result.append(i * x)
-    return result
-
-print(f3([2, 1, 5, 10], 2))
+            </div>
 
 
-"""Fonction f4 :
-Écrire une fonction nommée f4 qui prend en argument un tuple de nombres entiers, et qui retourne
-la valeur maximale parmi les éléments de ce tuple."""
+            <!-- ETAPE 2 -->
+            <div class="cr-step">
 
-def f4(a: tuple) -> int:
-    max = 0
-    for i in a:
-        if max < i:
-            max = i
-    return max
+                <h4>02 — Création de la structure des données</h4>
 
-print(f4((5, 7, 9, 6, 3, 4)))
+                <p>
+                    Création du record <code>WeatherInfo</code> afin de
+                    regrouper les informations météorologiques dans une
+                    structure unique. Cela facilite le transfert des données
+                    entre le service météo et l'interface.
+                </p>
 
+                <pre><code class="language-csharp">public record WeatherInfo(
+    string City,
+    double Temperature,
+    int Humidity,
+    double WindSpeed,
+    int WeatherCode
+);</code></pre>
 
-"""Fonction f5 :
-Écrire une fonction nommée f5 qui prend en argument une chaîne de caractères, et qui retourne la
-même chaîne mais inversée."""
-
-def f5(a: str) -> str:
-    reverse = ""
-    for i in a:
-        reverse = i + reverse
-    return reverse
-
-print(f5("Azerty"))
+            </div>
 
 
-"""Fonction f6 :
-Écrire une fonction nommée f6 qui prend en argument un entier n, et qui retourne la somme des
-entiers de 0 à n-1."""
+            <!-- ETAPE 3 -->
+            <div class="cr-step">
 
-def f6(a: int) -> int:
-    result = 0
-    for i in range(a):
-        result += i
-    return result
+                <h4>03 — Recherche des villes</h4>
 
-print(f6(5))
+                <p>
+                    Utilisation de l'API de géocodage Open-Meteo.
+                    Elle permet de rechercher une ville à partir du texte
+                    saisi et de récupérer ses coordonnées géographiques.
+                </p>
 
+                <p>
+                    La méthode <code>GetCitySuggestionsAsync</code>
+                    effectue la requête HTTP, récupère la réponse JSON
+                    et retourne les villes correspondant à la recherche.
+                </p>
 
-"""Fonction f7 :
-Écrire une fonction nommée f7 qui prend en argument une liste de nombres entiers, et qui retourne
-une nouvelle liste contenant uniquement les nombres pairs présents dans la liste d'origine."""
+                <pre><code class="language-csharp">public async Task&lt;...&gt; GetCitySuggestionsAsync(
+    string search
+)
+{
+    // Construction de l'URL de recherche
+    // Envoi de la requête HTTP
+    // Lecture de la réponse JSON
+    // Retour des suggestions
+}</code></pre>
 
-def f7(a: list) -> list:
-    pair = []
-    for i in a:
-        if i % 2 == 0:
-            pair.append(i)
-    return pair
+                
+                 
 
-print(f7([4, 0, 6, 8, 45, 692, 15, 75, 15]))
-
-
-"""Fonction f8 :
-Écrire une fonction nommée f8 qui prend en argument une chaîne de caractères, et qui retourne le
-nombre de voyelles (a, e, i, o, u, y) présentes dans cette chaîne."""
-
-def f8(a: str) -> int:
-    nombre = 0
-    voyelles = ["a", "e", "i", "o", "u", "y", "A", "E", "I", "O", "U", "Y"]
-    for i in a:
-        if i in voyelles:
-            nombre += 1
-    return nombre
-
-print(f8("Martin, Lucien, Alexandre"))
+            </div>
 
 
-"""Fonction f9 :
-Écrire une fonction nommée f9 qui prend en argument une liste de nombres entiers, et qui retourne
-une nouvelle liste contenant les carrés des éléments de la liste d'origine"""
+            <!-- ETAPE 4 -->
+            <div class="cr-step">
 
-def f9(liste: list) -> list:
-    result = []
-    for i in liste:
-        i = i ** 2
-        result.append(i)
-    return result
+                <h4>04 — Récupération des données météo</h4>
 
-print(f9([5, 8, 9, 4, 1]))
+                <p>
+                    Une fois les coordonnées de la ville obtenues,
+                    elles sont utilisées pour interroger l'API de prévisions
+                    Open-Meteo. La requête demande les informations suivantes :
+                    température, humidité relative, vitesse du vent et code météo.
+                </p>
+
+                <pre><code class="language-csharp">string url =
+    $"https://api.open-meteo.com/v1/forecast" +
+    $"?latitude={latitude}" +
+    $"&amp;longitude={longitude}" +
+    $"&amp;current=temperature_2m," +
+    $"relative_humidity_2m," +
+    $"wind_speed_10m,weather_code" +
+    $"&amp;timezone=auto";</code></pre>
+
+                <p>
+                    Les coordonnées sont converties avec
+                    <code>CultureInfo.InvariantCulture</code> pour garantir
+                    un format numérique compatible avec l'URL de l'API.
+                </p>
+
+                <img src="../images/tenki-resultat.png"
+                     alt="Résultat météo affiché dans Tenki">
+
+            </div>
 
 
-"""Fonction f10 :
-Écrire une fonction nommée f10 qui prend en arguments deux entiers a et b, et qui retourne un
-tuple contenant tous les entiers entre a et b-1 qui sont divisibles par 3."""
+            <!-- ETAPE 5 -->
+            <div class="cr-step">
 
-def f10(a: int, b: int) -> tuple:
-    result = []
-    for i in range(a, b):
-        if i % 3 == 0:
-            result.append(i)
-    return result
+                <h4>05 — Lecture des données JSON</h4>
 
-print(f10(2, 15))
+                <p>
+                    Après l'envoi de la requête, l'application reçoit une
+                    réponse au format JSON. Les différentes valeurs sont
+                    extraites pour construire un objet <code>WeatherInfo</code>.
+                </p>
 
-    </code></pre>
-</div>
+                <p>
+                    Le traitement est réalisé de manière asynchrone avec
+                    <code>async</code> et <code>await</code>, afin de ne pas
+                    bloquer l'interface pendant les appels réseau.
+                </p>
+
+                <pre><code class="language-csharp">private static readonly HttpClient client = new();
+
+// Exemple de récupération asynchrone
+var response = await client.GetAsync(url);
+
+response.EnsureSuccessStatusCode();
+
+var json = await response.Content.ReadAsStringAsync();</code></pre>
+
+            </div>
+
+
+            <!-- ETAPE 6 -->
+            <div class="cr-step">
+
+                <h4>06 — Affichage des conditions météo</h4>
+
+                <p>
+                    Une fois les informations récupérées, elles sont
+                    affichées dans l'interface : nom de la ville,
+                    température, humidité et vitesse du vent.
+                </p>
+
+                <p>
+                    Les codes météo WMO sont également convertis en emojis
+                    pour représenter visuellement les conditions.
+                </p>
+
+                <pre><code class="language-csharp">private string GetWeatherEmoji(int code)
+{
+    return code switch
+    {
+        0 => "☀️",
+        1 or 2 => "🌤️",
+        3 => "☁️",
+        45 or 48 => "🌫️",
+        51 or 53 or 55 => "🌦️",
+        61 or 63 or 65 => "🌧️",
+        71 or 73 or 75 => "❄️",
+        95 or 96 or 99 => "⛈️",
+        _ => "🌡️"
+    };
+}</code></pre>
+
+                <img src="../images/tenki-accueil.png"
+                     alt="Interface principale de Tenki">
+
+            </div>
+
+
+            <!-- ETAPE 7 -->
+            <div class="cr-step">
+
+                <h4>07 — Suggestions et navigation au clavier</h4>
+
+                <p>
+                    Ajout d'un système de suggestions pendant la saisie
+                    du nom d'une ville. L'utilisateur peut parcourir
+                    les propositions et sélectionner une ville sans
+                    devoir utiliser uniquement la souris.
+                </p>
+
+                <p>
+                    La gestion des touches Tab et Entrée permet de
+                    rendre la recherche plus rapide et plus intuitive.
+                </p>
+
+                <img src="../images/tenki-suggestions.png"
+                     alt="Liste des suggestions de villes">
+
+            </div>
+
+
+            <!-- ETAPE 8 -->
+            <div class="cr-step">
+
+                <h4>08 — Personnalisation des thèmes</h4>
+
+                <p>
+                    Ajout de quatre thèmes pour personnaliser l'apparence
+                    de l'application : Dark, Blue, Ocean et Purple.
+                </p>
+
+                <p>
+                    Une méthode commune <code>ChangeTheme</code> permet
+                    de modifier les ressources de couleurs utilisées
+                    dans l'interface Avalonia.
+                </p>
+
+                <pre><code class="language-csharp">ChangeTheme(
+    "#102C35",
+    "#1B4854",
+    "#38BDF8",
+    "#FFFFFF",
+    "#A5D5DC",
+    "#78AAB3",
+    "#35616B"
+);</code></pre>
+
+                <img src="../images/tenki-themes1.png"
+                alt="Les différents thèmes de Tenki">
+                <img src="../images/tenki-themes2.png"
+                alt="Les différents thèmes de Tenki">
+                <img src="../images/tenki-themes3.png"
+                alt="Les différents thèmes de Tenki">
+                <img src="../images/tenki-themes4.png"
+                alt="Les différents thèmes de Tenki">
+
+            </div>
+
+
+            <!-- ETAPE 9 -->
+            <div class="cr-step">
+
+                <h4>09 — Tests et résultat final</h4>
+
+                <p>
+                    Dernière étape : tests de la recherche de villes,
+                    de la récupération des données météo, des suggestions
+                    et du changement de thème.
+                </p>
+
+                <p>
+                    Ces tests permettent de vérifier que les informations
+                    sont correctement récupérées et affichées et que
+                    l'interface reste fonctionnelle lors des interactions.
+                </p>
+
+               
+
+            </div>
+
+        </div>
 
     </div>
 
-    <div style="text-align:center; margin-top:30px;">
-        <a href="../index.html#services-section" class="project-btn">Retour aux projets</a>
+
+    <!-- LIENS -->
+    <div class="project-links">
+
+        <a href="../index.html#services-section" class="project-btn">
+            Retour aux projets
+        </a>
+
     </div>
+
 </section>
+
+<script>
+    Prism.highlightAll();
+</script>
 
 </body>
 </html>
