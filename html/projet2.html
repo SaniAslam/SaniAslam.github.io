@@ -3,188 +3,573 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salaries Chambord - Portfolio Sani ASLAM</title>
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <title>YoRH-IA - Chatbot intelligent</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800" rel="stylesheet">
     <link rel="stylesheet" href="css/flaticon.css">
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Prism.js : coloration des extraits Kotlin -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/PrismJS/prism-themes@1.9.0/themes/prism-vsc-dark-plus.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-kotlin.min.js"></script>
+
     <link rel="icon" href="../images/nier.ico" type="image/x-icon">
+
     <style>
-        /* ===== CSS Intégré pour Projet ===== */
+        * { box-sizing: border-box; }
+
         body {
             margin: 0;
+            height: 100vh;
+            overflow: hidden;
             font-family: 'Poppins', sans-serif;
             background: #131212;
-            color: #ffffff;
+            color: #fff;
         }
 
         .project-container {
-            max-width: 1200px;
+            max-width: 1400px;
+            height: 100vh;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 20px 25px;
+            display: flex;
+            flex-direction: column;
         }
 
         h1.big {
-            font-size: 80px;
-            color: #ffffff;
+            font-size: 45px;
             text-align: center;
-            margin-bottom: 0;
+            margin: 0;
+            color: white;
         }
 
-        h2 {
-            font-size: 32px;
+        h2.subtitle {
+            font-size: 23px;
             text-align: center;
-            margin-bottom: 20px;
             color: #ffc107;
+            margin: 0 0 8px;
         }
 
         p.intro {
-            font-size: 16px;
-            line-height: 1.7;
+            font-size: 14px;
+            line-height: 1.6;
             text-align: center;
-            margin-bottom: 40px;
-            color: #ffffff;
+            max-width: 900px;
+            margin: 0 auto 12px;
+            color: #eee;
         }
 
-        .tag-list {
-            text-align: center;
-            margin-bottom: 40px;
-        }
+        .tag-list { text-align: center; margin-bottom: 15px; }
 
         .tag-list span {
             display: inline-block;
-            background: rgba(255,193,7,0.15);
+            background: rgba(255,193,7,.15);
             color: #ffc107;
-            padding: 6px 14px;
+            padding: 5px 13px;
             border-radius: 20px;
-            font-size: 13px;
-            margin: 4px;
+            font-size: 12px;
+            margin: 3px;
         }
 
         .project-row {
             display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
+            gap: 25px;
+            flex: 1;
+            min-height: 0;
         }
 
         .project-text, .project-code {
             flex: 1;
-            min-width: 350px;
-            max-height: 600px; /* hauteur fixe pour scroll si nécessaire */
+            min-width: 0;
+            height: 100%;
             border-radius: 10px;
+            overflow-y: auto;
+            scrollbar-width: thin;
         }
 
         .project-text {
-            background: #ffffff;
-            color: #000;
-            padding: 40px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-            overflow-y: auto; /* scroll si le contenu dépasse */
+            background: #fff;
+            color: #222;
+            padding: 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,.2);
         }
 
-        .project-text img {
-            max-width: 100%;
-            margin-bottom: 15px;
-            border-radius: 8px;
+        .project-text h3 {
+            color: #222;
+            font-size: 19px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .project-text h3:first-child { margin-top: 0; }
+
+        .project-text p, .project-text li {
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .project-text ul { padding-left: 20px; }
+        .project-text li { margin-bottom: 7px; }
+
+        .project-text code {
+            background: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
         }
 
         .project-code {
             background: #1e1e1e;
             color: #fff;
-            padding: 40px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-            overflow-y: auto; /* scroll vertical */
-            overflow-x: auto; /* scroll horizontal */
+            padding: 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,.2);
         }
 
-        .project-code pre {
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            margin: 0;
-            font-family: monospace;
-            font-size: 14px;
+        .project-code h3 {
+            color: #ffc107;
+            font-size: 21px;
+            margin-top: 0;
         }
 
-        .project-links {
-            text-align: center;
-            margin-top: 40px;
+        .cr-step {
+            margin-bottom: 22px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
         }
+
+        .cr-step:last-child { border-bottom: none; }
+
+        .cr-step h4 {
+            color: #ffc107;
+            font-size: 15px;
+            margin: 0 0 8px;
+        }
+
+        .cr-step p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #e6e6e6;
+            margin: 0 0 12px;
+        }
+
+        .project-image { width: 100%; margin: 15px auto; text-align: center; }
+
+        .project-image img, .cr-step img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            display: block;
+            margin: 12px auto;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,.15);
+        }
+
+        pre {
+            margin: 12px 0;
+            padding: 15px;
+            background: #111;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        pre code { white-space: pre; }
+
+        .tree {
+            color: #e6e6e6;
+            font: 12px/1.65 Consolas, monospace;
+            white-space: pre;
+            overflow-x: auto;
+            background: #111;
+            padding: 14px;
+            border-radius: 6px;
+        }
+
+        .project-links { text-align: center; padding-top: 12px; }
 
         .project-btn {
             display: inline-block;
-            text-align: center;
-            padding: 12px 30px;
+            padding: 9px 23px;
             background: #ffc107;
-            color: #fff;
+            color: #131212;
             font-weight: 600;
+            font-size: 13px;
             border-radius: 5px;
             text-decoration: none;
-            transition: 0.3s;
-            margin: 0 8px;
+            transition: .3s;
+            margin: 0 5px;
         }
 
-        .project-btn:hover {
-            background: #e65c00;
-        }
+        .project-btn:hover { background: #e65c00; color: #fff; }
 
-        /* Style pour les icônes Flaticon / Font Awesome */
-        .icon i {
-            font-size: 50px;
-            color: #F96D00;
-            display: inline-block;
-            transition: transform 0.3s ease;
-        }
+        .project-text::-webkit-scrollbar, .project-code::-webkit-scrollbar { width: 7px; }
+        .project-text::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+        .project-code::-webkit-scrollbar-thumb { background: #666; border-radius: 10px; }
 
-        .icon i:hover {
-            transform: scale(1.2);
-        }
-
-        @media(max-width:768px){
-            .project-row {
-                flex-direction: column;
-            }
+        @media(max-width: 768px) {
+            body { overflow: auto; height: auto; }
+            .project-container { height: auto; min-height: 100vh; padding: 12px; }
+            h1.big { font-size: 27px; }
+            h2.subtitle { font-size: 18px; }
+            p.intro { font-size: 12px; }
+            .tag-list { margin-bottom: 10px; }
+            .project-row { flex-direction: column; gap: 12px; }
+            .project-text, .project-code { height: auto; max-height: 70vh; padding: 18px; }
+            .project-text h3, .project-code h3 { font-size: 17px; }
+            .project-links { padding: 12px 0; }
         }
     </style>
 </head>
-<body>
 
+<body>
 <section class="project-container">
-    <h1 class="big" style="color: white;" onmouseover="this.style.color='#ffc107'" onmouseout="this.style.color='white'">Salaries Chambord</h1>
-    <h2>Projet 2</h2>
-    <p class="intro">Voici un exemple de projet réalisé lors du premier semestre du BTS SIO.</p>
+
+    <!-- EN-TÊTE -->
+    <h1 class="big">YoRH-IA</h1>
+    <h2 class="subtitle">Application web de chatbot IA — BTS SIO SLAM</h2>
+
+    <p class="intro">
+        Développement d'une application web permettant de créer des conversations avec plusieurs
+        modèles d'intelligence artificielle. Le projet repose sur Kotlin, Spring Boot, Thymeleaf
+        et MariaDB, avec une gestion des utilisateurs et un espace d'administration.
+    </p>
 
     <div class="tag-list">
-        <span>SQL</span>
-        <span>HTML</span>
-        <span>CSS</span>
+        <span>Kotlin</span>
+        <span>Spring Boot</span>
+        <span>Spring Security</span>
+        <span>Thymeleaf</span>
+        <span>MariaDB</span>
+        <span>Spring Data JPA</span>
+        <span>API REST</span>
+        <span>Gemini</span>
+        <span>Mistral</span>
+        <span>Bootstrap</span>
     </div>
 
     <div class="project-row">
+
+        <!-- BLOC GAUCHE : PRÉSENTATION -->
         <div class="project-text">
-            <h3>Description</h3>
-            <p>Ce projet consiste en la création d'un site web fictif pour un hôtel, réalisé en groupe de trois.
-Il était demandé de concevoir plusieurs pages en HTML et CSS afin de répondre aux différents besoins du site :
-une page de réservation, une page de connexion, une page de recrutement, une page d'activités, une page d'avis, une page d'erreur 404, une page de modification de compte, une page de création d'emplois ainsi qu'une interface de gestion des utilisateurs et des services.            <!-- <img src="images/project1.jpg" alt="Screenshot du projet 1"> -->
-            <p> En plus des pages principales, le site propose plusieurs fonctionnalités comme la réservation et la gestion des comptes. L'utilisateur peut naviguer facilement grâce à une interface simple et intuitive.</p>
+
+            <h3>Présentation du projet</h3>
+            <p>
+                YoRH-IA est une application web réalisée dans la continuité d'un projet scolaire
+                de BTS SIO, spécialité SLAM. Elle permet à un utilisateur authentifié de choisir
+                un modèle d'IA, de démarrer une conversation et de retrouver son historique.
+                Le projet a été finalisé le 7 décembre 2026.
+            </p>
+
+            <div class="project-image">
+                <img src="../images/yorhia-chat.png" alt="Interface de conversation YoRH-IA">
+            </div>
+
+            <p>
+                L'application communique avec les services Gemini et Mistral au moyen de requêtes
+                HTTP. Les conversations et les messages sont enregistrés en base de données afin
+                de conserver l'historique de chaque utilisateur.
+            </p>
+
+            <h3>Fonctionnalités principales</h3>
+            <ul>
+                <li><strong>Authentification :</strong> connexion et déconnexion avec Spring Security.</li>
+                <li><strong>Gestion des rôles :</strong> distinction entre les comptes ADMIN et USER.</li>
+                <li><strong>Conversations :</strong> création, consultation et suppression des conversations.</li>
+                <li><strong>Historique personnel :</strong> chaque utilisateur accède à ses propres conversations.</li>
+                <li><strong>Choix du modèle :</strong> sélection d'un modèle IA associé à un fournisseur.</li>
+                <li><strong>Plusieurs fournisseurs :</strong> communication avec Gemini et Mistral.</li>
+                <li><strong>Administration :</strong> création, affichage, modification et suppression des modèles IA.</li>
+                <li><strong>Interface :</strong> pages Thymeleaf avec une identité visuelle inspirée de NieR:Automata.</li>
+            </ul>
+
+            <div class="project-image">
+                <img src="../images/yorhia-connexion.png" alt="Page de connexion YoRH-IA">
+            </div>
+
+            <h3>Organisation du projet</h3>
+            <p>
+                Le projet suit une organisation de type MVC. Les contrôleurs gèrent les requêtes
+                web, les entités représentent les données persistées, les DAO assurent les accès
+                à la base de données et les services regroupent la logique de communication avec
+                les fournisseurs d'intelligence artificielle.
+            </p>
+
+            <div class="tree">src/main/kotlin/org/ldv/chat/
+├── ChatApplication.kt
+├── config/
+│   ├── DataInitializer.kt
+│   ├── RestClientConfig.kt
+│   └── SecurityConfig.kt
+├── controller/
+│   ├── admin/
+│   │   └── ModeleIAController.kt
+│   └── ChatController.kt
+├── dto/
+│   ├── gemini/
+│   └── mistral/
+├── model/
+│   ├── dao/
+│   └── entity/
+└── service/
+    ├── CustomUserDetailsService.kt
+    ├── GeminiService.kt
+    ├── IAServiceFactory.kt
+    ├── IAService.kt
+    └── Service.kt
+
+src/main/resources/
+├── static/ (css, img, js, vendor)
+└── templates/
+    ├── admin/modeleIA/
+    ├── auth/
+    ├── fragments/
+    └── utilisateur/</div>
+
+            <h3>Technologies et architecture</h3>
+            <ul>
+                <li><strong>Kotlin :</strong> langage utilisé pour la logique applicative.</li>
+                <li><strong>Spring Boot :</strong> configuration et démarrage de l'application web.</li>
+                <li><strong>Spring MVC et Thymeleaf :</strong> gestion des routes et rendu des pages HTML.</li>
+                <li><strong>Spring Data JPA :</strong> persistance des utilisateurs, conversations, messages et modèles.</li>
+                <li><strong>MariaDB :</strong> stockage des données relationnelles.</li>
+                <li><strong>Spring Security :</strong> authentification et contrôle d'accès selon les rôles.</li>
+                <li><strong>RestClient :</strong> envoi des requêtes HTTP vers les API des fournisseurs IA.</li>
+            </ul>
+
+            <h3>Points techniques abordés</h3>
+            <ul>
+                <li>Associer correctement les utilisateurs, conversations, messages et modèles IA.</li>
+                <li>Empêcher un utilisateur d'accéder aux conversations d'un autre compte.</li>
+                <li>Gérer les paramètres d'authentification et les autorisations par rôle.</li>
+                <li>Adapter les requêtes et les réponses aux formats JSON propres à chaque fournisseur.</li>
+                <li>Centraliser le choix du service IA afin de pouvoir prendre en charge plusieurs fournisseurs.</li>
+            </ul>
+
+            <h3>Compétences mobilisées</h3>
+            <p>
+                Ce projet met en œuvre la programmation Kotlin, l'architecture MVC, la création
+                de contrôleurs Spring, la conception d'entités relationnelles, l'utilisation de
+                repositories Spring Data JPA, la sécurisation d'une application web et l'intégration
+                d'API REST externes.
+            </p>
+
+            <h3>Améliorations possibles</h3>
+            <p>
+                Des évolutions pourraient inclure la prise en charge de nouveaux fournisseurs IA,
+                l'enrichissement des échanges avec le contexte des messages précédents, une gestion
+                plus détaillée des erreurs API et l'ajout de fonctionnalités supplémentaires à
+                l'espace utilisateur.
+            </p>
+
         </div>
 
-<div class="project-code">
-    <h3>Aperçu des pages web du projet</h3>
-    <img src="../images/hotel1.png" alt="Screenshot du projet 2" width="100%">
-    <img src="../images/hotel2.png" alt="Screenshot du projet 2" width="100%">
-    <img src="../images/hotel3.png" alt="Screenshot du projet 2" width="100%">
-    <img src="../images/hotel4.png" alt="Screenshot du projet 2" width="100%">
-    <img src="../images/hotel5.png" alt="Screenshot du projet 2" width="100%">
-    <img src="../images/hotel6.png" alt="Screenshot du projet 2" width="100%">
-    <img src="../images/hotel7.png" alt="Screenshot du projet 2" width="100%">
-</div>
+        <!-- BLOC DROIT : COMPTE RENDU -->
+        <div class="project-code">
 
+            <h3>Compte-rendu du développement</h3>
+
+            <div class="cr-step">
+                <h4>01 — Mise en place de l'application</h4>
+                <p>
+                    Création de l'application Kotlin avec Spring Boot. Mise en place des dépendances
+                    nécessaires au fonctionnement web, à la sécurité, à Thymeleaf, à JPA et à la
+                    connexion MariaDB.
+                </p>
+                <p>
+                    Les ressources sont séparées entre le code Kotlin dans <code>src/main/kotlin</code>
+                    et les vues, feuilles de style et scripts dans <code>src/main/resources</code>.
+                </p>
+            </div>
+
+            <div class="cr-step">
+                <h4>02 — Modélisation des données</h4>
+                <p>
+                    Création des entités JPA pour représenter les utilisateurs, les rôles,
+                    les fournisseurs IA, les modèles, les conversations, les messages et les types
+                    de messages. Les DAO héritent de <code>JpaRepository</code> pour effectuer
+                    les opérations de persistance.
+                </p>
+                <pre><code class="language-kotlin">@Entity
+class Conversation(
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Long? = null,
+
+    // Une conversation appartient à un utilisateur
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "utilisateur_id", nullable = false)
+    var utilisateur: Utilisateur
+)</code></pre>
+                <p>
+                    Cette association permet de rattacher les conversations à leur propriétaire.
+                </p>
+            </div>
+
+            <div class="cr-step">
+                <h4>03 — Authentification et autorisations</h4>
+                <p>
+                    Configuration de Spring Security pour utiliser une page de connexion
+                    personnalisée, vérifier les identifiants et appliquer des règles d'accès.
+                    Les pages d'administration sont réservées au rôle ADMIN.
+                </p>
+                <pre><code class="language-kotlin">.authorizeHttpRequests { auth ->
+    auth
+        .requestMatchers(
+            "/login",
+            "/css/**",
+            "/js/**",
+            "/images/**",
+            "/img/**",
+            "/vendor/**"
+        ).permitAll()
+        .requestMatchers("/admin/**")
+        .hasRole("ADMIN")
+        .anyRequest()
+        .authenticated()
+}</code></pre>
+                <img src="../images/yorhia-connexion.png" alt="Écran de connexion de l'application">
+            </div>
+
+            <div class="cr-step">
+                <h4>04 — Gestion des conversations</h4>
+                <p>
+                    Le <code>ChatController</code> récupère l'utilisateur authentifié, crée une
+                    conversation avec le modèle choisi, enregistre le message utilisateur puis
+                    transmet le prompt au service IA correspondant.
+                </p>
+                <pre><code class="language-kotlin">val utilisateur =
+    getUtilisateurConnecte(authentication)
+
+val conversation = Conversation(
+    titre = prompt.take(50),
+    dateCreation = LocalDateTime.now(),
+    modeleIA = modele,
+    utilisateur = utilisateur
+)
+
+val conversationEnregistree =
+    conversationDAO.save(conversation)</code></pre>
+                <p>
+                    Lors de l'affichage ou de l'envoi d'un nouveau message, le contrôleur recherche
+                    la conversation avec son identifiant et l'utilisateur connecté. Cela évite
+                    qu'un compte puisse consulter les conversations d'un autre.
+                </p>
+                <img src="../images/yorhia-chat.png" alt="Conversation dans YoRH-IA">
+            </div>
+
+            <div class="cr-step">
+                <h4>05 — Intégration de Gemini et Mistral</h4>
+                <p>
+                    Une interface commune <code>IAService</code> définit les opérations attendues
+                    par les fournisseurs. Chaque service implémente cette interface et prépare
+                    le format de requête propre à son API.
+                </p>
+                <pre><code class="language-kotlin">interface IAService {
+    fun getFournisseur(): String
+
+    fun envoyerPrompt(
+        prompt: String,
+        modele: ModeleIA
+    ): String
+}</code></pre>
+                <p>
+                    La fabrique sélectionne automatiquement le service correspondant au fournisseur
+                    associé au modèle choisi.
+                </p>
+                <pre><code class="language-kotlin">return services.firstOrNull {
+    it.getFournisseur().equals(
+        fournisseur,
+        ignoreCase = true
+    )
+} ?: throw IllegalArgumentException(
+    "Aucun service disponible pour $fournisseur"
+)</code></pre>
+                <div class="project-image">
+                    <img src="../images/yorhia-gemini.png" alt="Exemple de conversation avec Gemini">
+                    <img src="../images/yorhia-mistral.png" alt="Exemple de conversation avec Mistral">
+                </div>
+            </div>
+
+            <div class="cr-step">
+                <h4>06 — Échanges avec les API REST</h4>
+                <p>
+                    Les services construisent un objet de requête à partir du prompt, envoient
+                    une requête HTTP POST avec <code>RestClient</code>, puis exploitent la réponse
+                    JSON grâce aux classes DTO dédiées à chaque fournisseur.
+                </p>
+                <pre><code class="language-kotlin">val response = client.post()
+    .uri(modele.urlAPI)
+    .header("Authorization", "Bearer $apiKey")
+    .contentType(MediaType.APPLICATION_JSON)
+    .body(request)
+    .retrieve()
+    .body(MistralChatResponse::class.java)</code></pre>
+                <p>
+                    Les clés API sont injectées depuis la configuration de l'application et ne
+                    sont pas écrites directement dans les extraits de code.
+                </p>
+            </div>
+
+            <div class="cr-step">
+                <h4>07 — Administration des modèles IA</h4>
+                <p>
+                    Création de <code>ModeleIAController</code> pour gérer les modèles disponibles.
+                    Le contrôleur propose les opérations de création, de consultation, de
+                    modification et de suppression, ainsi que les formulaires associés.
+                </p>
+                <pre><code class="language-kotlin">@GetMapping
+fun index(model: Model): String {
+    model.addAttribute(
+        "modeles",
+        modeleIADAO.findAll()
+    )
+    return "admin/modeleIA/index"
+}</code></pre>
+                <p>
+                    La suppression est refusée lorsqu'un modèle est encore utilisé par une ou
+                    plusieurs conversations.
+                </p>
+                <img src="../images/yorhia-admin.png" alt="Gestion des modèles IA dans l'administration">
+                <img src="../images/yorhia-modele-formulaire.png" alt="Formulaire de gestion d'un modèle IA">
+            </div>
+
+            <div class="cr-step">
+                <h4>08 — Création des interfaces Thymeleaf</h4>
+                <p>
+                    Développement des vues pour la connexion, le chat et l'administration.
+                    Un template commun <code>base.html</code> et des fragments d'en-tête et de pied
+                    de page permettent de partager les éléments de mise en page. Bootstrap et une
+                    feuille CSS personnalisée assurent la présentation.
+                </p>
+                <img src="../images/yorhia-accueil.png" alt="Page d'accueil YoRH-IA">
+            </div>
+
+            <div class="cr-step">
+                <h4>09 — Résultat du projet</h4>
+                <p>
+                    YoRH-IA rassemble dans une même application une interface de discussion,
+                    plusieurs fournisseurs d'intelligence artificielle, un historique lié aux
+                    utilisateurs et une administration des modèles. Le projet a été finalisé
+                    le 7 décembre 2026.
+                </p>
+                <p>
+                    Le dépôt source est disponible sur GitHub.
+                </p>
+            </div>
+
+        </div>
     </div>
 
     <div class="project-links">
-        <a href="https://github.com/SaniAslam/Salaries_chambord" target="_blank" class="project-btn">Voir sur GitHub</a>
+        <a href="https://github.com/SaniAslam/YoRH-IA-code" target="_blank" rel="noopener noreferrer" class="project-btn">Voir sur GitHub</a>
         <a href="../index.html#services-section" class="project-btn">Retour aux projets</a>
     </div>
+
 </section>
 
+<script>
+    Prism.highlightAll();
+</script>
 </body>
 </html>
